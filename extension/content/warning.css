@@ -1,0 +1,185 @@
+
+/* =========================================
+   GUARDALINK - ALERTAS VISUAIS
+========================================= */
+
+#guardalink-alerta {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    padding: 18px;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #101820,
+        #001f3f
+    );
+
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+    z-index: 2147483647;
+    box-sizing: border-box;
+}
+
+#guardalink-alerta.guardalink-suspeito {
+    border-left: 5px solid #f0b429;
+}
+
+#guardalink-alerta.guardalink-perigoso {
+    border-left: 5px solid #ff4545;
+}
+
+.guardalink-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.guardalink-titulo {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.guardalink-status {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.guardalink-suspeito .guardalink-status {
+    background: #624b13;
+    color: #ffe08a;
+}
+
+.guardalink-perigoso .guardalink-status {
+    background: #702626;
+    color: #ffaaaa;
+}
+
+.guardalink-mensagem {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+    color: #dce6ef;
+    overflow-wrap: anywhere;
+}
+
+.guardalink-detalhes {
+    display: none;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #c3d2df;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.guardalink-botoes {
+    display: flex;
+    gap: 8px;
+}
+
+.guardalink-botao {
+    flex: 1;
+    border: none;
+    border-radius: 7px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.guardalink-ver-detalhes {
+    background: #123e63;
+    color: #ffffff;
+}
+
+.guardalink-fechar {
+    background: #273746;
+    color: #ffffff;
+}
+
+.guardalink-botao:hover {
+    filter: brightness(1.2);
+}
+
+#guardalink-alerta button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   GUARDALINK - CONFIRMAÇÃO DE NAVEGAÇÃO
+========================================= */
+
+.guardalink-detalhes {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+#guardalink-confirmacao {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(0, 0, 0, 0.75);
+    font-family: Arial, sans-serif;
+}
+
+.guardalink-confirmacao-caixa {
+    width: 420px;
+    max-width: 100%;
+    padding: 24px;
+
+    box-sizing: border-box;
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #101820, #001f3f);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #ffffff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.guardalink-confirmacao-caixa h2 {
+    margin: 0 0 14px;
+    color: #ff5555;
+    font-size: 20px;
+}
+
+.guardalink-confirmacao-caixa p {
+    color: #dce6ef;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.guardalink-endereco {
+    padding: 10px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow-wrap: anywhere;
+    font-size: 12px !important;
+}
+
+.guardalink-continuar {
+    background: #8b2525;
+    color: #ffffff;
+}
+

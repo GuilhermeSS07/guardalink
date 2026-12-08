@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardalink</title>
+
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo">
+                🛡️
+            </div>
+
+            <div>
+                <h1>Guardalink</h1>
+                <span>Proteção ativa</span>
+            </div>
+
+            <div class="status"></div>
+        </div>
+
+        <div class="site-info">
+            <p class="label">SITE ATUAL</p>
+            <p id="site">Carregando...</p>
+        </div>
+
+        <div id="status-box" class="status-box seguro">
+
+            <div id="status-icon" class="status-icon">
+                ✓
+            </div>
+
+            <div>
+                <h2 id="status-title">SITE SEGURO</h2>
+                <p id="status-description">
+                    Nenhuma ameaça detectada.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="scan">
+            <div class="scan-text">
+                <span>Análise de segurança</span>
+                <span id="scan-status">Ativa</span>
+            </div>
+
+            <div class="scan-bar">
+                <div></div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button onclick="alterarStatus('seguro')">
+                Seguro
+            </button>
+
+            <button onclick="alterarStatus('suspeito')">
+                Suspeito
+            </button>
+
+            <button onclick="alterarStatus('perigoso')">
+                Perigoso
+            </button>
+        </div>
+
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>

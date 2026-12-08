@@ -1,0 +1,14 @@
+
+services:
+  - type: web
+    name: guardalink-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: URLHAUS_AUTH_KEY
+        sync: false

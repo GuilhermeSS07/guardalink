@@ -10,10 +10,10 @@ importScripts("../modules/riskEvaluator.js");
 importScripts("../modules/urlAnalyser.js");
 
 // Endereço do servidor Guardalink
-const API_URL = "http://localhost:3000/api/analisar";
+const API_URL = "https://guardalink-lscw.onrender.com/api/analisar";
 
 // Analisa uma URL e reúne os resultados.
-async function analisarURL(endereco, baseUrl) {
+async function analisarURL(endereco, baseUrl) { 
 
     try {
 

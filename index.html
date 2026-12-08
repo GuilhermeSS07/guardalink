@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,206 +12,207 @@
 
 <body>
 
-<header class="cabecalho">
-  <img class="cabecalho-imagem" src="assets/images/logo/logo-horizontal.png" alt="Logo Guardalink">
+  <header class="cabecalho">
+    <img class="cabecalho-imagem" src="assets/images/logo/logo-horizontal.png" alt="Logo Guardalink">
 
-  <nav class="cabecalho-menu">
-    <a href="#funcionalidades">Funcionalidades</a>
-    <a href="#demo-extensao">Demonstração</a>
-    <a href="#sobre">Sobre o projeto</a>
-  </nav>
+    <nav class="cabecalho-menu">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#demo-extensao">Demonstração</a>
+      <a href="#sobre">Sobre o projeto</a>
+    </nav>
 
 
-        <div class="header-actions">
+    <div class="header-actions">
 
-            <div class="user-section">
-                <a href="pages/login.html" class="login-link" id="btnLogin">Login</a>
+      <div class="user-section">
+        <a href="pages/login.html" class="login-link" id="btnLogin">Login</a>
 
-                <a href="pages/cadastro.html" class="register-link-header" id="btnCadastro">
-                    Cadastre-se
-                </a>
+        <a href="pages/cadastro.html" class="register-link-header" id="btnCadastro">
+          Cadastre-se
+        </a>
 
-                <a href="pages/perfil.html" class="user-profile" id="userProfile" style="display: none;">
-                    <i class='bx bx-user-circle'></i>
-                    <span id="userNameHeader">Minha Conta</span>
-                </a>
+        <a href="pages/perfil.html" class="user-profile" id="userProfile" style="display: none;">
+          <i class='bx bx-user-circle'></i>
+          <span id="userNameHeader">Minha Conta</span>
+        </a>
 
-                <a href="#" class="logout-link" id="btnLogout" style="display: none;">Sair</a>
+        <a href="#" class="logout-link" id="btnLogout" style="display: none;">Sair</a>
+      </div>
+
+
+    </div>
+
+  </header>
+
+  <main class="conteudo">
+
+    <section class="conteudo-principal">
+      <div class="conteudo-principal-escrito">
+        <h1 class="titulo">Guardalink</h1>
+        <h2 class="subtitulo">Proteção contra sites maliciosos em tempo real</h2>
+        <a href="downloads/guardalink-extension.zip" class="btn-extensao" download="guardalink-extension.zip">
+          Baixe a nossa extensão
+        </a>
+      </div>
+
+      <img class="imagem" src="assets/images/logo/logo-icone.png" alt="Logo Guardalink">
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section id="funcionalidades" class="bloco">
+      <h2>Funcionalidades</h2>
+      <p>Tudo o que o Guardalink faz para manter você seguro enquanto navega:</p>
+      <div class="features-grid">
+        <a class="feature-card" href="#demo-extensao">
+          <span class="feature-icone">🛡️</span>
+          <h3>Proteção em tempo real</h3>
+          <p>Mostra se o site que você está visitando é seguro, suspeito ou perigoso.</p>
+        </a>
+        <a class="feature-card" href="#demo-analise">
+          <span class="feature-icone">🔎</span>
+          <h3>Análise de links</h3>
+          <p>Cole um endereço e veja o resultado da análise de segurança na hora.</p>
+        </a>
+        <a class="feature-card" href="#demo-bloqueio">
+          <span class="feature-icone">⛔</span>
+          <h3>Bloqueio inteligente</h3>
+          <p>Alerta e bloqueia tentativas de phishing antes que você perca seus dados.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="demo-extensao" class="bloco">
+      <h2>Demonstração da Extensão</h2>
+      <p>Veja como o Guardalink protege usuários em tempo real:</p>
+
+      <div class="extensao-demo">
+
+        <div class="popup-extensao">
+
+          <div class="popup-topo">
+            <div class="logo-area">
+              <div class="escudo">
+                <img src="assets/images/logo/logo-icone.png" alt="">
+
+              </div>
+              <div>
+                <h3>Guardalink</h3>
+                <span>Proteção ativa</span>
+              </div>
             </div>
 
+            <div class="status-online"></div>
+          </div>
 
-        </div>
+          <div class="popup-conteudo">
 
-</header>
+            <p class="site-label">Site atual</p>
+            <h4 id="siteNome">google.com</h4>
 
-<main class="conteudo">
+            <div class="status-area seguro" id="statusArea">
+              <div class="icone-status" id="iconeStatus">✔</div>
 
-  <section class="conteudo-principal">
-    <div class="conteudo-principal-escrito">
-      <h1 class="titulo">Guardalink</h1>
-      <h2 class="subtitulo">Proteção contra sites maliciosos em tempo real</h2>
-      <a href="#demo-extensao" class="btn-extensao">
-      Baixe a nossa extensão
-      </a>
-    </div>
+              <div>
+                <h2 id="statusTitulo">SITE SEGURO</h2>
+                <p id="statusTexto">
+                  Nenhuma ameaça detectada.
+                </p>
+              </div>
+            </div>
 
-    <img class="imagem" src="assets/images/logo/logo-icone.png" alt="Logo Guardalink">
-  </section>
+            <div class="barra-scan">
+              <div class="barra-progresso"></div>
+            </div>
 
-  <!-- FUNCIONALIDADES -->
-  <section id="funcionalidades" class="bloco">
-    <h2>Funcionalidades</h2>
-    <p>Tudo o que o Guardalink faz para manter você seguro enquanto navega:</p>
-    <div class="features-grid">
-      <a class="feature-card" href="#demo-extensao">
-        <span class="feature-icone">🛡️</span>
-        <h3>Proteção em tempo real</h3>
-        <p>Mostra se o site que você está visitando é seguro, suspeito ou perigoso.</p>
-      </a>
-      <a class="feature-card" href="#demo-analise">
-        <span class="feature-icone">🔎</span>
-        <h3>Análise de links</h3>
-        <p>Cole um endereço e veja o resultado da análise de segurança na hora.</p>
-      </a>
-      <a class="feature-card" href="#demo-bloqueio">
-        <span class="feature-icone">⛔</span>
-        <h3>Bloqueio inteligente</h3>
-        <p>Alerta e bloqueia tentativas de phishing antes que você perca seus dados.</p>
-      </a>
-    </div>
-  </section>
+            <div class="botoes-extensao">
+              <button onclick="mudarStatus('seguro')">
+                Seguro
+              </button>
 
-<section id="demo-extensao" class="bloco">
-  <h2>Demonstração da Extensão</h2>
-  <p>Veja como o Guardalink protege usuários em tempo real:</p>
+              <button onclick="mudarStatus('suspeito')">
+                Suspeito
+              </button>
 
-  <div class="extensao-demo">
-
-    <div class="popup-extensao">
-
-      <div class="popup-topo">
-        <div class="logo-area">
-          <div class="escudo">
-          <img src="assets/images/logo/logo-icone.png" alt="">
+              <button onclick="mudarStatus('perigoso')">
+                Perigoso
+              </button>
+            </div>
 
           </div>
-          <div>
-            <h3>Guardalink</h3>
-            <span>Proteção ativa</span>
-          </div>
         </div>
-
-        <div class="status-online"></div>
       </div>
+    </section>
 
-      <div class="popup-conteudo">
+    <section id="demo-analise" class="bloco">
+      <h2>Análise em Tempo Real</h2>
+      <p>Teste como o Guardalink identifica ameaças digitais:</p>
 
-        <p class="site-label">Site atual</p>
-        <h4 id="siteNome">google.com</h4>
+      <div class="analise-box">
 
-        <div class="status-area seguro" id="statusArea">
-          <div class="icone-status" id="iconeStatus">✔</div>
+        <input type="text" id="inputAnalise" placeholder="Digite uma URL...">
 
-          <div>
-            <h2 id="statusTitulo">SITE SEGURO</h2>
-            <p id="statusTexto">
-              Nenhuma ameaça detectada.
-            </p>
-          </div>
-        </div>
+        <button onclick="analisarURL()">
+          Analisar Site
+        </button>
 
-        <div class="barra-scan">
-          <div class="barra-progresso"></div>
-        </div>
-
-        <div class="botoes-extensao">
-          <button onclick="mudarStatus('seguro')">
-            Seguro
-          </button>
-
-          <button onclick="mudarStatus('suspeito')">
-            Suspeito
-          </button>
-
-          <button onclick="mudarStatus('perigoso')">
-            Perigoso
-          </button>
+        <div class="resultado-analise" id="resultadoAnalise">
+          Aguardando análise...
         </div>
 
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="demo-analise" class="bloco">
-  <h2>Análise em Tempo Real</h2>
-  <p>Teste como o Guardalink identifica ameaças digitais:</p>
+    <section id="demo-bloqueio" class="bloco">
+      <h2>Bloqueio Inteligente</h2>
+      <p>Quando uma ameaça é detectada, o Guardalink alerta imediatamente:</p>
 
-  <div class="analise-box">
+      <div class="tela-bloqueio">
 
-    <input
-      type="text"
-      id="inputAnalise"
-      placeholder="Digite uma URL..."
-    >
+        <div class="icone-alerta">⚠</div>
 
-    <button onclick="analisarURL()">
-      Analisar Site
-    </button>
+        <h3>SITE BLOQUEADO</h3>
 
-    <div class="resultado-analise" id="resultadoAnalise">
-      Aguardando análise...
-    </div>
+        <p>
+          O Guardalink identificou uma possível tentativa de phishing.
+        </p>
 
-  </div>
-</section>
+        <ul>
+          <li>Roubo de senha</li>
+          <li>Domínio suspeito</li>
+          <li>Risco de vazamento de dados</li>
+        </ul>
 
-<section id="demo-bloqueio" class="bloco">
-  <h2>Bloqueio Inteligente</h2>
-  <p>Quando uma ameaça é detectada, o Guardalink alerta imediatamente:</p>
+        <button>
+          Voltar em segurança
+        </button>
 
-  <div class="tela-bloqueio">
+      </div>
+    </section>
 
-    <div class="icone-alerta">⚠</div>
+    <!-- SOBRE O PROJETO -->
+    <section id="sobre" class="bloco bloco-titulo">
+      <h2>Sobre o projeto</h2>
+      <p>O Guardalink nasceu como Projeto Integrador, para proteger quem tem pouco conhecimento em segurança digital.
+      </p>
+    </section>
 
-    <h3>SITE BLOQUEADO</h3>
+    <section id="problema" class="bloco">
+      <h2>Problema</h2>
+      <p>Usuários da internet estão constantemente expostos a sites maliciosos, phishing e golpes digitais. Que tem como
+        principal objetivo causar danos aos usuários ou aos seus dispositivos, visando roubo de informações, ganhos
+        financeiros ou comprometimento de sistemas. Eles funcionam enganando o visitante para que ele forneça dados
+        confidenciais ou baixe softwares nocivos</p>
+    </section>
 
-    <p>
-      O Guardalink identificou uma possível tentativa de phishing.
-    </p>
+  </main>
 
-    <ul>
-      <li>Roubo de senha</li>
-      <li>Domínio suspeito</li>
-      <li>Risco de vazamento de dados</li>
-    </ul>
+  <footer class="rodape">
+    <p>Projeto Integrador - Guardalink</p>
+    <p>Equipe de Desenvolvimento 2026 · <a href="pages/equipe.html">Equipe e documentação</a></p>
+  </footer>
 
-    <button>
-      Voltar em segurança
-    </button>
-
-  </div>
-</section>
-
-  <!-- SOBRE O PROJETO -->
-  <section id="sobre" class="bloco bloco-titulo">
-    <h2>Sobre o projeto</h2>
-    <p>O Guardalink nasceu como Projeto Integrador, para proteger quem tem pouco conhecimento em segurança digital.</p>
-  </section>
-
-  <section id="problema" class="bloco">
-    <h2>Problema</h2>
-    <p>Usuários da internet estão constantemente expostos a sites maliciosos, phishing e golpes digitais. Que tem como principal objetivo causar danos aos usuários ou aos seus dispositivos, visando roubo de informações, ganhos financeiros ou comprometimento de sistemas. Eles funcionam enganando o visitante para que ele forneça dados confidenciais ou baixe softwares nocivos</p>
-  </section>
-
-</main>
-
-<footer class="rodape">
-  <p>Projeto Integrador - Guardalink</p>
-  <p>Equipe de Desenvolvimento 2026 · <a href="pages/equipe.html">Equipe e documentação</a></p>
-</footer>
-
-<script src="assets/js/script.js"></script>
+  <script src="assets/js/script.js"></script>
 
 </body>
+
 </html>

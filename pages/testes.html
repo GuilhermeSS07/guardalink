@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório | Guardalink</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .laboratorio {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 30px 20px;
+        }
+
+        .laboratorio h1 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .introducao {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+
+        .cenarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .cenario {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .cenario h2 {
+            margin-bottom: 15px;
+        }
+
+        .cenario p {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .link-teste {
+            display: block;
+            padding: 13px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            color: white;
+            background: #075b9b;
+            overflow-wrap: anywhere;
+            transition: 0.2s;
+        }
+
+        .link-teste:hover {
+            background: #087bcf;
+        }
+
+        .seguro {
+            border-top: 4px solid #22c55e;
+        }
+
+        .suspeito {
+            border-top: 4px solid #eab308;
+        }
+
+        .perigoso {
+            border-top: 4px solid #ef4444;
+        }
+
+        .aviso-laboratorio {
+            margin-top: 35px;
+            padding: 18px;
+            border-radius: 10px;
+            background: rgba(0, 100, 180, 0.15);
+            border: 1px solid #075b9b;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="../index.html">
+            <img src="../assets/images/logo/logo-horizontal.png" alt="Guardalink">
+        </a>
+
+        <nav>
+            <a href="../index.html">Início</a>
+            <a href="../index.html#funcionalidades">Funcionalidades</a>
+            <a href="laboratorio.html">Laboratório</a>
+        </nav>
+    </header>
+
+    <main class="laboratorio">
+
+        <h1>Laboratório Guardalink</h1>
+
+        <p class="introducao">
+            Experimente diferentes tipos de endereços e veja como
+            o Guardalink identifica possíveis riscos durante a navegação.
+        </p>
+
+        <section class="cenarios">
+
+            <article class="cenario seguro">
+                <h2>Link seguro</h2>
+
+                <p>
+                    Um endereço legítimo, utilizado para demonstrar
+                    uma navegação considerada segura.
+                </p>
+
+                <a class="link-teste" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+                    https://www.google.com
+                </a>
+            </article>
+
+            <article class="cenario suspeito">
+                <h2>Link suspeito</h2>
+
+                <p>
+                    Um endereço IP reservado para documentação e testes.
+                    Ele permite observar como o analisador trata
+                    endereços que utilizam IP diretamente.
+                </p>
+
+                <a class="link-teste" href="http://192.0.2.1" target="_blank" rel="noopener noreferrer">
+                    http://192.0.2.1
+                </a>
+            </article>
+
+            <article class="cenario perigoso">
+                <h2>Link perigoso</h2>
+
+                <p>
+                    Este endereço utiliza caracteres visualmente
+                    semelhantes aos de um domínio conhecido,
+                    mas pertencentes a outro alfabeto.
+                </p>
+
+                <a class="link-teste" href="https://gοοgle.com" target="_blank" rel="noopener noreferrer">
+                    Testar detecção de domínio falsificado
+                </a>
+            </article>
+
+        </section>
+
+        <div class="aviso-laboratorio">
+            <strong>Importante:</strong>
+            os links deste laboratório servem para demonstração.
+            O endereço IP utilizado é reservado para documentação,
+            e o endereço com caracteres semelhantes é um teste de
+            detecção de homógrafos. Não são necessários sites com
+            malware real para demonstrar a proteção.
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Guardalink — Proteção durante sua navegação.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -4,9 +4,9 @@
 // ==========================================
 
 // Guarda o alerta atualmente exibido.
-let alertaAtual = null;
-let nivelAlertaAtual = 0;
+let containerAlertas = null;
 
+const alertasAtivos = new Map();
 // Níveis de risco.
 const niveisRisco = {
     suspeito: 1,
@@ -33,114 +33,66 @@ function solicitarAnalise(endereco) {
     });
 }
 
-// Cria ou atualiza o alerta visual.
+
+// Cria um alerta visual independente para cada link suspeito ou perigoso.
 function mostrarAlerta(resultado) {
 
-    const nivel = niveisRisco[resultado.status] || 0;
+    const nivel = niveisRisco[resultado.status] || 0; 
 
     if (nivel === 0) return;
 
-    // Não substitui um alerta perigoso por um suspeito.
-    if (nivel < nivelAlertaAtual) return;
+    const endereco = resultado.url || "Endereço não informado";
 
-    nivelAlertaAtual = nivel;
+    // Evita alertas duplicados para o mesmo endereço.
+    if (alertasAtivos.has(endereco)) return;
 
-    if (!alertaAtual) {
-
-        alertaAtual = document.createElement("div");
-        alertaAtual.id = "guardalink-alerta";
-
-        alertaAtual.innerHTML = `
-            <div class="guardalink-cabecalho">
-                <h3 class="guardalink-titulo">Guardalink</h3>
-                <span class="guardalink-status"></span>
-            </div>
-
-            <p class="guardalink-mensagem"></p>
-
-            <div class="guardalink-detalhes"></div>
-
-            <div class="guardalink-botoes">
-                <button
-                    class="guardalink-botao guardalink-ver-detalhes"
-                    type="button">
-                    Ver detalhes
-                </button>
-
-                <button
-                    class="guardalink-botao guardalink-fechar"
-                    type="button">
-                    Fechar
-                </button>
-            </div>
-        `;
-
-        document.body.appendChild(alertaAtual);
-
-        const botaoDetalhes = alertaAtual.querySelector(
-            ".guardalink-ver-detalhes"
-        );
-
-        const botaoFechar = alertaAtual.querySelector(
-            ".guardalink-fechar"
-        );
-
-        botaoDetalhes.addEventListener("click", () => {
-
-            const detalhes = alertaAtual.querySelector(
-                ".guardalink-detalhes"
-            );
-
-            detalhes.style.display =
-                detalhes.style.display === "block"
-                    ? "none"
-                    : "block";
-
-        });
-
-        botaoFechar.addEventListener("click", () => {
-
-            alertaAtual.remove();
-            alertaAtual = null;
-            nivelAlertaAtual = 0;
-
-        });
+    // Cria o container dos alertas.
+    if (!containerAlertas) {
+        containerAlertas = document.createElement("div");
+        containerAlertas.id = "guardalink-alertas";
+        document.body.appendChild(containerAlertas);
     }
 
-    // Atualiza o visual conforme o risco.
-    alertaAtual.className = "";
+    const alerta = document.createElement("div");
+    alerta.className = `guardalink-alerta guardalink-${resultado.status}`;
 
-    alertaAtual.classList.add(
-        `guardalink-${resultado.status}`
-    );
+    alerta.innerHTML = `
+        <div class="guardalink-cabecalho">
+            <h3 class="guardalink-titulo">Guardalink</h3>
+            <span class="guardalink-status"></span>
+        </div>
 
-    const status = alertaAtual.querySelector(
-        ".guardalink-status"
-    );
+        <p class="guardalink-mensagem"></p>
 
-    const mensagem = alertaAtual.querySelector(
-        ".guardalink-mensagem"
-    );
+        <div class="guardalink-detalhes"></div>
 
-    const detalhes = alertaAtual.querySelector(
-        ".guardalink-detalhes"
-    );
+        <div class="guardalink-botoes">
+            <button class="guardalink-botao guardalink-ver-detalhes" type="button">
+                Ver detalhes
+            </button>
+
+            <button class="guardalink-botao guardalink-fechar" type="button">
+                Fechar
+            </button>
+        </div>
+    `;
+
+    const status = alerta.querySelector(".guardalink-status");
+    const mensagem = alerta.querySelector(".guardalink-mensagem");
+    const detalhes = alerta.querySelector(".guardalink-detalhes");
 
     status.textContent =
-        resultado.status === "perigoso"
-            ? "PERIGOSO"
-            : "SUSPEITO";
+        resultado.status === "perigoso" ? "PERIGOSO" : "SUSPEITO";
 
     mensagem.textContent =
         resultado.status === "perigoso"
             ? "O Guardalink identificou uma ameaça neste endereço."
             : "Este endereço apresenta características suspeitas.";
 
-    // Exibe os motivos encontrados.
     const motivos = resultado.motivos || [];
 
     detalhes.textContent = [
-        `Endereço: ${resultado.url || "Não informado"}`,
+        `Endereço: ${endereco}`,
         `Pontuação: ${resultado.pontuacao ?? 0}/100`,
         `Fonte externa: ${resultado.urlhaus?.fonte || "Não consultada"}`,
         `Ameaça encontrada: ${resultado.urlhaus?.encontrada ? "Sim" : "Não"}`,
@@ -148,7 +100,28 @@ function mostrarAlerta(resultado) {
         `Motivos: ${motivos.length ? motivos.join(" | ") : "Nenhum motivo adicional."}`
     ].join("\n");
 
+    alerta.querySelector(".guardalink-ver-detalhes")
+        .addEventListener("click", () => {
+            detalhes.style.display =
+                detalhes.style.display === "block" ? "none" : "block";
+        });
+
+    alerta.querySelector(".guardalink-fechar")
+        .addEventListener("click", () => {
+
+            alerta.remove();
+            alertasAtivos.delete(endereco);
+
+            if (containerAlertas && containerAlertas.children.length === 0) {
+                containerAlertas.remove();
+                containerAlertas = null;
+            }
+        });
+
+    containerAlertas.appendChild(alerta);
+    alertasAtivos.set(endereco, alerta);
 }
+
 
 // Analisa os links encontrados na página.
 function analisarLinksDaPagina() {
